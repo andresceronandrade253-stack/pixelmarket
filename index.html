@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PixelMarket: tienda en línea de periféricos, audio, almacenamiento y componentes de cómputo en Colombia. Precios finales en COP, ficha técnica clara y garantía.">
+  <meta name="theme-color" content="#0F4C81">
+  <title>PixelMarket | Tecnología clara, precios en COP</title>
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- CMP-01 · Encabezado principal y barra de búsqueda -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio" aria-label="PixelMarket, ir al inicio">
+        <img src="assets/icons/logo.svg" alt="" width="36" height="36">
+        <span class="brand__name">Pixel<strong>Market</strong></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="main-nav__list">
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#garantia">Garantía</a></li>
+          <li><a href="#soporte">Soporte</a></li>
+        </ul>
+      </nav>
+
+      <form class="search" role="search" id="form-busqueda">
+        <label for="campo-busqueda" class="visually-hidden">Buscar productos</label>
+        <svg class="search__icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="campo-busqueda" name="q" placeholder="Buscar: teclado, SSD, audífonos…" autocomplete="off" aria-describedby="ayuda-busqueda">
+        <span id="ayuda-busqueda" class="visually-hidden">Los resultados se actualizan mientras escribe.</span>
+      </form>
+
+      <button type="button" class="cart-trigger" id="boton-carrito" aria-haspopup="dialog" aria-controls="carrito" aria-label="Abrir carrito, 0 productos">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        <span class="cart-trigger__label">Carrito</span>
+        <span class="badge" id="contador-carrito" aria-hidden="true">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido-principal" tabindex="-1">
+    <!-- CMP-02 · Hero banner promocional -->
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow">Envíos a toda Colombia · Factura 100 % digital</p>
+          <h1 id="titulo-hero">Tecnología clara, sin letra pequeña.</h1>
+          <p class="hero__lead">Periféricos, audio, almacenamiento y componentes con ficha técnica exacta y precio final en pesos colombianos. Lo que ves es lo que pagas.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#catalogo">Ver catálogo</a>
+            <a class="btn btn--ghost btn--lg" href="#garantia">Conocer la garantía</a>
+          </div>
+        </div>
+        <ul class="hero__badges" id="garantia" aria-label="Credenciales de compra">
+          <li><strong>12 meses</strong><span>Garantía mínima en todo el catálogo</span></li>
+          <li><strong>Precio final</strong><span>IVA incluido, sin costos ocultos</span></li>
+          <li><strong>RAEE</strong><span>Recibimos tu equipo viejo para reciclaje responsable</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="catalog container" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="catalog__head">
+        <h2 id="titulo-catalogo">Catálogo</h2>
+        <p id="estado-catalogo" class="catalog__status" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- CMP-03 · Barra de filtrado y ordenamiento -->
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar por categoría" id="filtros-categoria">
+          <button type="button" class="chip" data-categoria="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-categoria="perifericos" aria-pressed="false">Periféricos</button>
+          <button type="button" class="chip" data-categoria="audio" aria-pressed="false">Audio</button>
+          <button type="button" class="chip" data-categoria="almacenamiento" aria-pressed="false">Almacenamiento</button>
+          <button type="button" class="chip" data-categoria="componentes" aria-pressed="false">Componentes</button>
+        </div>
+        <div class="sort">
+          <label for="orden-catalogo">Ordenar por</label>
+          <select id="orden-catalogo">
+            <option value="destacados">Destacados</option>
+            <option value="precio-asc">Menor precio</option>
+            <option value="precio-desc">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- CMP-04 · Tarjetas de producto (renderizadas por catalogView.js) -->
+      <div id="grid-productos" class="product-grid"></div>
+      <noscript><p class="empty-state">Activa JavaScript para ver el catálogo de PixelMarket.</p></noscript>
+    </section>
+  </main>
+
+  <!-- CMP-07 · Pie de página institucional y sostenibilidad -->
+  <footer class="site-footer" id="soporte">
+    <div class="container site-footer__grid">
+      <section aria-labelledby="pie-marca">
+        <h2 id="pie-marca" class="site-footer__title">PixelMarket</h2>
+        <p>Comercio electrónico de tecnología con información técnica transparente, pensado para todo el país, desde Orito (Putumayo) hasta cualquier ciudad de Colombia.</p>
+      </section>
+      <nav aria-labelledby="pie-enlaces">
+        <h2 id="pie-enlaces" class="site-footer__title">Enlaces rápidos</h2>
+        <ul>
+          <li><a href="#catalogo">Ver catálogo completo</a></li>
+          <li><a href="#garantia">Política de garantía</a></li>
+          <li><a href="#inicio">Volver al inicio</a></li>
+        </ul>
+      </nav>
+      <section aria-labelledby="pie-contacto">
+        <h2 id="pie-contacto" class="site-footer__title">Soporte y contacto</h2>
+        <ul>
+          <li>Correo: <a href="mailto:soporte@pixelmarket.example">soporte@pixelmarket.example</a></li>
+          <li>Horario: lunes a sábado, 8:00 a. m. – 6:00 p. m.</li>
+          <li>Orito, Putumayo · Colombia</li>
+        </ul>
+      </section>
+      <section aria-labelledby="pie-ambiente" class="eco-seal">
+        <h2 id="pie-ambiente" class="site-footer__title">Compromiso ambiental</h2>
+        <ul>
+          <li><strong>Gestión RAEE:</strong> recolección y disposición responsable de residuos electrónicos.</li>
+          <li><strong>Facturación digital:</strong> cero papel en cada pedido.</li>
+          <li><strong>Sitio liviano:</strong> imágenes vectoriales y código sin dependencias pesadas.</li>
+        </ul>
+      </section>
+    </div>
+    <p class="container site-footer__legal">© <span id="anio-actual">2026</span> PixelMarket · Proyecto formativo SENA — Tecnólogo en Desarrollo Multimedia y Web, ficha 3336506.</p>
+  </footer>
+
+  <!-- CMP-05 · Modal de vista rápida -->
+  <dialog id="modal-producto" class="modal" aria-labelledby="modal-titulo">
+    <div class="modal__content" id="modal-contenido"></div>
+  </dialog>
+
+  <!-- CMP-06 · Panel lateral del carrito -->
+  <dialog id="carrito" class="drawer" aria-labelledby="carrito-titulo">
+    <div class="drawer__inner">
+      <header class="drawer__header">
+        <h2 id="carrito-titulo">Tu carrito</h2>
+        <button type="button" class="icon-btn" data-cerrar-carrito aria-label="Cerrar carrito">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <ul id="items-carrito" class="cart-list" aria-label="Productos en el carrito"></ul>
+      <footer class="drawer__footer">
+        <dl class="summary">
+          <div><dt>Productos</dt><dd id="unidades-carrito">0</dd></div>
+          <div><dt>Envío</dt><dd>Gratis</dd></div>
+          <div class="summary__total"><dt>Subtotal (IVA incluido)</dt><dd id="subtotal-carrito">$ 0</dd></div>
+        </dl>
+        <button type="button" class="btn btn--primary btn--block" id="boton-pedido">Simular pedido</button>
+        <button type="button" class="btn btn--link" id="boton-vaciar">Vaciar carrito</button>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Región accesible para anunciar cambios del carrito -->
+  <div id="anuncios" class="visually-hidden" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" aria-hidden="true"></div>
+</body>
+</html>
