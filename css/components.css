@@ -584,6 +584,82 @@ dialog::backdrop {
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- Frameworks integrados: Bootstrap Icons ---------- */
+.bi { line-height: 1; }
+.chip { display: inline-flex; align-items: center; gap: var(--space-2); }
+.hero__badges li { grid-template-columns: auto 1fr; column-gap: var(--space-3); }
+.hero__badges li > .bi {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 1.5rem;
+  color: var(--color-primary);
+}
+.hero__badges li > strong,
+.hero__badges li > span { grid-column: 2; }
+.hero__badges .trm { border-left-color: var(--color-primary); }
+.hero__badges strong span { font-size: inherit; color: inherit; }
+.site-footer .bi { color: #5EEAD4; }
+
+.loading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  color: var(--text-muted);
+}
+.loading .bi { animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.modal__usd { color: var(--text-muted); font-size: var(--fs-sm); }
+
+/* ---------- CMP-08 · Carrusel de destacados (Swiper) ---------- */
+.ofertas { padding-top: var(--space-7); }
+.ofertas__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.ofertas__head h2 { font-size: var(--fs-2xl); }
+.ofertas__nav { display: flex; gap: var(--space-2); }
+.ofertas__nav .swiper-button-disabled { opacity: 0.4; cursor: not-allowed; }
+.ofertas__swiper { padding-bottom: var(--space-6); }
+.ofertas__pagination.swiper-pagination-bullets { bottom: 0; }
+.ofertas .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: var(--text-muted);
+  opacity: 0.5;
+}
+.ofertas .swiper-pagination-bullet-active { background: var(--color-primary); opacity: 1; }
+.ofertas .swiper-slide { height: auto; }
+
+.promo {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+.promo img { width: 100%; height: 100%; object-fit: cover; background: var(--bg-muted); }
+.promo__body { display: grid; gap: var(--space-2); align-content: start; padding: var(--space-4); }
+.promo__title { font-size: var(--fs-base); }
+.promo__price { font-size: var(--fs-lg); font-weight: 700; color: var(--color-primary); }
+
+/* Respaldo si el CDN de Swiper no carga: fila con desplazamiento horizontal */
+.ofertas--sin-framework .ofertas__nav { display: none; }
+.ofertas--sin-framework .swiper-wrapper {
+  display: flex;
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.ofertas--sin-framework .swiper-slide { flex: 0 0 min(85%, 360px); scroll-snap-align: start; }
+
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(12px); }
 }

@@ -21,6 +21,23 @@ export function formatearCOP(valor) {
   return formateadorCOP.format(valor);
 }
 
+const formateadorUSD = new Intl.NumberFormat('es-CO', {
+  style: 'currency',
+  currency: 'USD',
+  currencyDisplay: 'code',
+  maximumFractionDigits: 2,
+});
+
+/**
+ * Convierte un precio en COP a USD de referencia usando la TRM.
+ * @param {number} valorCOP
+ * @param {number} trm  pesos por dólar
+ * @returns {string} Ej.: "USD 80,71"
+ */
+export function formatearUSD(valorCOP, trm) {
+  return formateadorUSD.format(valorCOP / trm);
+}
+
 /**
  * Lee el carrito guardado. Si no existe o está corrupto, devuelve [].
  * @returns {Array<{id:string, nombre:string, precio:number, cantidad:number}>}

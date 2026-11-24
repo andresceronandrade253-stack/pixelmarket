@@ -4,7 +4,7 @@
  * foco y el cierre con Escape. Este módulo devuelve el foco al disparador.
  */
 import { CATEGORIAS } from '../data/products.js';
-import { formatearCOP } from '../services/storageService.js';
+import { formatearCOP, formatearUSD } from '../services/storageService.js';
 import { crear } from '../utils/dom.js';
 
 const dialogo = document.getElementById('modal-producto');
@@ -31,8 +31,9 @@ dialogo.addEventListener('close', devolverFoco);
  * @param {number} opciones.enCarrito  unidades ya agregadas
  * @param {Function} opciones.onAgregar  (id, cantidad) => void
  * @param {HTMLElement} [opciones.origen]  botón que abrió el modal
+ * @param {{valor:number, fecha:string}|null} [opciones.trm]  TRM del servicio web
  */
-export function abrirModal(producto, { enCarrito, onAgregar, origen }) {
+export function abrirModal(producto, { enCarrito, onAgregar, origen, trm = null }) {
   disparador = origen ?? document.activeElement;
   const maximo = Math.max(0, producto.stock - enCarrito);
   let cantidad = maximo > 0 ? 1 : 0;
@@ -80,6 +81,11 @@ export function abrirModal(producto, { enCarrito, onAgregar, origen }) {
       crear('span', { class: 'tag', text: CATEGORIAS[producto.categoria] }),
       crear('h2', { id: 'modal-titulo', text: producto.nombre }),
       crear('p', { class: 'modal__price', text: formatearCOP(producto.precio) }),
+      trm &&
+        crear('p', {
+          class: 'modal__usd',
+          text: `Referencia: ≈ ${formatearUSD(producto.precio, trm.valor)} con la TRM de hoy. El cobro siempre es en pesos colombianos.`,
+        }),
       crear('p', { class: 'card__summary', text: producto.resumen }),
       crear('h3', { class: 'visually-hidden', text: 'Ficha técnica' }),
       crear('dl', { class: 'specs' }, filasFicha),
