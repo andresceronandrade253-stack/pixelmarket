@@ -3,11 +3,13 @@
  * Orquesta el estado (filtros + carrito) y conecta los eventos de la interfaz
  * con los componentes. Los módulos de vista no conocen el estado global.
  */
-import { PRODUCTOS } from './data/products.js';
 import { cargarCarrito, guardarCarrito, formatearCOP } from './services/storageService.js';
+import { obtenerProductos, obtenerTRM } from './services/apiService.js';
 import { filtrarCatalogo, renderizarCatalogo, actualizarDisponibilidad } from './components/catalogView.js';
+import { renderizarCarrusel } from './components/carouselView.js';
 import { abrirModal } from './components/modalView.js';
 import { renderizarCarrito, abrirCarrito, cerrarCarrito } from './components/cartDrawerView.js';
+import { crear } from './utils/dom.js';
 
 // ---------------------------------------------------------------------------
 // Referencias al DOM
@@ -26,13 +28,23 @@ const dom = {
   botonVaciar: document.getElementById('boton-vaciar'),
   anuncios: document.getElementById('anuncios'),
   toast: document.getElementById('toast'),
+  carrusel: document.getElementById('carrusel-destacados'),
+  trm: document.getElementById('trm'),
+  trmValor: document.getElementById('trm-valor'),
+  trmFecha: document.getElementById('trm-fecha'),
 };
 
 // ---------------------------------------------------------------------------
 // Estado de la aplicación
 // ---------------------------------------------------------------------------
+/** Catálogo recibido del servicio web (api/productos.json). */
+let productos = [];
 /** Índice id → producto para búsquedas O(1). */
-const indiceProductos = new Map(PRODUCTOS.map((p) => [p.id, p]));
+let indiceProductos = new Map();
+/** TRM del día (COP por USD) o null si el servicio no respondió. */
+let trm = null;
+/** Carrito en memoria; se restaura cuando llega el catálogo. */
+let carrito = [];
 
 const estadoCatalogo = {
   categoriaActiva: 'todos',
@@ -41,13 +53,15 @@ const estadoCatalogo = {
 };
 
 /** Carrito restaurado y validado contra el catálogo vigente (precios y stock). */
-let carrito = cargarCarrito()
-  .filter((item) => indiceProductos.has(item.id) && Number.isInteger(item.cantidad) && item.cantidad > 0)
-  .map((item) => {
-    const producto = indiceProductos.get(item.id);
-    return { id: producto.id, nombre: producto.nombre, precio: producto.precio, cantidad: Math.min(item.cantidad, producto.stock) };
-  })
-  .filter((item) => item.cantidad > 0);
+function restaurarCarrito() {
+  return cargarCarrito()
+    .filter((item) => indiceProductos.has(item.id) && Number.isInteger(item.cantidad) && item.cantidad > 0)
+    .map((item) => {
+      const producto = indiceProductos.get(item.id);
+      return { id: producto.id, nombre: producto.nombre, precio: producto.precio, cantidad: Math.min(item.cantidad, producto.stock) };
+    })
+    .filter((item) => item.cantidad > 0);
+}
 
 const cantidadEnCarrito = (id) => carrito.find((item) => item.id === id)?.cantidad ?? 0;
 
@@ -56,7 +70,7 @@ const cantidadEnCarrito = (id) => carrito.find((item) => item.id === id)?.cantid
 // ---------------------------------------------------------------------------
 function filtrarYRenderizarCatalogo() {
   const { categoriaActiva, terminoBusqueda, criterioOrden } = estadoCatalogo;
-  const resultado = filtrarCatalogo(PRODUCTOS, categoriaActiva, terminoBusqueda, criterioOrden);
+  const resultado = filtrarCatalogo(productos, categoriaActiva, terminoBusqueda, criterioOrden);
   renderizarCatalogo({ grid: dom.grid, estado: dom.estado, productos: resultado, cantidadEnCarrito });
 }
 
@@ -196,6 +210,22 @@ dom.orden.addEventListener('change', () => {
   filtrarYRenderizarCatalogo();
 });
 
+// CMP-05 · Abre la ficha técnica (desde la cuadrícula o desde el carrusel)
+function abrirVistaRapida(id, origen) {
+  abrirModal(indiceProductos.get(id), {
+    enCarrito: cantidadEnCarrito(id),
+    origen,
+    trm,
+    onAgregar: (productoId, cantidad) => mostrarToast(gestionarCarrito('AGREGAR', productoId, cantidad)),
+  });
+}
+
+// CMP-08 · Carrusel de destacados (Swiper)
+dom.carrusel.addEventListener('click', (evento) => {
+  const boton = evento.target.closest('[data-accion="vista-rapida"]');
+  if (boton) abrirVistaRapida(boton.dataset.id, boton);
+});
+
 // CMP-04 · Delegación de eventos en la cuadrícula
 dom.grid.addEventListener('click', (evento) => {
   const boton = evento.target.closest('[data-accion]');
@@ -211,11 +241,9 @@ dom.grid.addEventListener('click', (evento) => {
     const mensaje = gestionarCarrito('AGREGAR', id, 1);
     mostrarToast(mensaje);
   } else if (accion === 'vista-rapida') {
-    abrirModal(indiceProductos.get(id), {
-      enCarrito: cantidadEnCarrito(id),
-      origen: boton,
-      onAgregar: (productoId, cantidad) => mostrarToast(gestionarCarrito('AGREGAR', productoId, cantidad)),
-    });
+    abrirVistaRapida(id, boton);
+  } else if (accion === 'reintentar') {
+    iniciar();
   } else if (accion === 'restablecer') {
     dom.busqueda.value = '';
     dom.orden.value = 'destacados';
@@ -260,6 +288,50 @@ dom.botonPedido.addEventListener('click', () => {
 // ---------------------------------------------------------------------------
 // Inicialización
 // ---------------------------------------------------------------------------
+/** Muestra la TRM en el hero. Es información complementaria: si falla, se oculta. */
+async function cargarTRM() {
+  trm = await obtenerTRM();
+  if (!trm) return;
+  dom.trmValor.textContent = trm.valor.toLocaleString('es-CO', {
+    style: 'currency',
+    currency: 'COP',
+    minimumFractionDigits: 2,
+  });
+  dom.trmFecha.dateTime = trm.fecha;
+  dom.trmFecha.textContent = new Date(`${trm.fecha}T12:00:00`).toLocaleDateString('es-CO', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+  dom.trm.hidden = false;
+}
+
+/** Consume el servicio web del catálogo y pinta la tienda. */
+async function iniciar() {
+  dom.grid.setAttribute('aria-busy', 'true');
+  dom.estado.textContent = 'Cargando catálogo…';
+  try {
+    productos = await obtenerProductos();
+    indiceProductos = new Map(productos.map((p) => [p.id, p]));
+    carrito = restaurarCarrito();
+    filtrarYRenderizarCatalogo();
+    renderizarCarrusel(dom.carrusel, productos);
+    renderizarCarrito(carrito, indiceProductos);
+  } catch (error) {
+    console.error('[PixelMarket] No se pudo cargar el catálogo:', error);
+    dom.grid.replaceChildren(
+      crear('div', { class: 'empty-state', role: 'alert' }, [
+        crear('h3', { text: 'No pudimos cargar el catálogo' }),
+        crear('p', { text: 'Revisa tu conexión a internet e inténtalo de nuevo.' }),
+        crear('button', { type: 'button', class: 'btn btn--primary', 'data-accion': 'reintentar', text: 'Reintentar' }),
+      ]),
+    );
+    dom.estado.textContent = 'Error al cargar el catálogo.';
+  } finally {
+    dom.grid.removeAttribute('aria-busy');
+  }
+}
+
 document.getElementById('anio-actual').textContent = String(new Date().getFullYear());
-filtrarYRenderizarCatalogo();
-renderizarCarrito(carrito, indiceProductos);
+cargarTRM();
+iniciar();
