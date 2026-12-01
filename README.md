@@ -64,7 +64,10 @@ pixelmarket/
 └── docs/
     ├── algoritmos.md           # EV01: componentes, algoritmos y buenas prácticas
     ├── metodologia-agil.md     # EV02: Scrum, Kanban, backlog y sprints
-    └── control-de-versiones.md # EV02: Git, ramas, commits y GitHub
+    ├── control-de-versiones.md # EV02: Git, ramas, commits y GitHub
+    ├── segmentos-reutilizables.md # EV02: inventario de código reutilizable
+    ├── guion-sustentacion.md   # EV02: guion y tiempos de la sustentación
+    └── informe-ev02.md         # EV02: informe paso a paso del desarrollo
 ```
 
 ## Funcionalidades
