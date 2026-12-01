@@ -135,13 +135,15 @@ Se repasaron los conceptos que la guía define en su glosario y que se aplican a
 | --- | --- | --- |
 | Solicitó al entorno web los frameworks | Sí | `index.html`: CDN con versión fija y SRI |
 | Integró los frameworks en el producto | Sí | Carrusel CMP-08 e iconos |
-| Incorporó el control de versiones | Sí (local) | Git: v1.0.0 → v1.1.0 → v1.1.1 |
+| Incorporó el control de versiones | Sí | Git v1.0.0 → v1.1.0 → v1.1.1, publicado en [GitHub](https://github.com/andresceronandrade253-stack/pixelmarket) |
 | Implementó una herramienta de trabajo en equipo | Sí (documentada) | Scrum + Kanban, backlog y plantillas |
 | Socializó metodologías y herramientas | Listo para presentar | Presentación de 12 diapositivas y guion |
 
+## Backup en la nube
+
+El repositorio se publicó el 30 de noviembre de 2026 en <https://github.com/andresceronandrade253-stack/pixelmarket>, con 3 ramas (`main`, `feature/ev02-frameworks-servicios`, `docs/ev02-segmentos-reutilizables`) y 3 etiquetas (`v1.0.0`, `v1.1.0`, `v1.1.1`). La última diapositiva de la sustentación enlaza a él.
+
 ## Pendientes del aprendiz (requieren su cuenta o su presencia)
 
-1. Crear el repositorio en GitHub y subir el código con `git push -u origin main --tags`, que es el backup en la nube.
-2. Crear el tablero en GitHub Projects con las historias del backlog.
-3. Poner el enlace real del repositorio en la última diapositiva.
-4. Confirmar con la instructora si la sustentación es en vivo o grabada, y hacerla.
+1. Crear el tablero en GitHub Projects con las historias del backlog.
+2. Confirmar con la instructora si la sustentación es en vivo o grabada, y hacerla.
