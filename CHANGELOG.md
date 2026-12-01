@@ -2,6 +2,13 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [versionado semántico](https://semver.org/lang/es/).
 
+## [1.1.1] — 2026-11-30 · GA7-AA1-EV02 (complemento)
+
+### Agregado
+- `docs/segmentos-reutilizables.md`: inventario de los 10 segmentos de programa reutilizables (acción 2 de la guía).
+- Diapositiva "Segmentos reutilizables" en la sustentación y su fila en el guion.
+- `docs/informe-ev02.md`: informe paso a paso del desarrollo de la evidencia.
+
 ## [1.1.0] — 2026-11-24 · GA7-AA1-EV02
 
 ### Agregado
