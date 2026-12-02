@@ -113,7 +113,13 @@ Se repasaron los conceptos que la guía define en su glosario y que se aplican a
 5. **Cuatro sprints** de dos semanas, uno por evidencia.
 6. **Tablero** de 5 columnas con límite WIP de 2 y una **Definición de Hecho**.
 
-**Verificación:** [metodologia-agil.md](metodologia-agil.md) y `.github/ISSUE_TEMPLATE/historia-de-usuario.md`.
+7. Se implementó el tablero en **GitHub Projects** con GitHub CLI:
+   - 14 historias y 1 tarea como *issues*, con etiquetas de sprint.
+   - Las columnas Backlog, Por hacer, En progreso, En revisión y Hecho.
+   - Los campos Sprint y Puntos.
+   - Las historias terminadas, cerradas.
+
+**Verificación:** [tablero](https://github.com/users/andresceronandrade253-stack/projects/1), *issues* del repositorio, [metodologia-agil.md](metodologia-agil.md) y `.github/ISSUE_TEMPLATE/historia-de-usuario.md`.
 
 ## Paso 8. Socializar las metodologías y herramientas (indicador 5 · 20 %)
 
@@ -136,7 +142,7 @@ Se repasaron los conceptos que la guía define en su glosario y que se aplican a
 | Solicitó al entorno web los frameworks | Sí | `index.html`: CDN con versión fija y SRI |
 | Integró los frameworks en el producto | Sí | Carrusel CMP-08 e iconos |
 | Incorporó el control de versiones | Sí | Git v1.0.0 → v1.1.0 → v1.1.1, publicado en [GitHub](https://github.com/andresceronandrade253-stack/pixelmarket) |
-| Implementó una herramienta de trabajo en equipo | Sí (documentada) | Scrum + Kanban, backlog y plantillas |
+| Implementó una herramienta de trabajo en equipo | Sí | [Tablero en GitHub Projects](https://github.com/users/andresceronandrade253-stack/projects/1) con 15 tarjetas en 5 columnas |
 | Socializó metodologías y herramientas | Listo para presentar | Presentación de 12 diapositivas y guion |
 
 ## Backup en la nube
@@ -145,5 +151,4 @@ El repositorio se publicó el 30 de noviembre de 2026 en <https://github.com/and
 
 ## Pendientes del aprendiz (requieren su cuenta o su presencia)
 
-1. Crear el tablero en GitHub Projects con las historias del backlog.
-2. Confirmar con la instructora si la sustentación es en vivo o grabada, y hacerla.
+1. Confirmar con la instructora si la sustentación es en vivo o grabada, y hacerla.

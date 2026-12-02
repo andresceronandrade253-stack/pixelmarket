@@ -23,7 +23,7 @@ PixelMarket se gestiona con **Scrum** para planear el trabajo en *sprints* de 2 
 
 ## 3. Tablero Kanban
 
-Herramienta: **GitHub Projects**, en el mismo repositorio del código. **Trello** sirve como alternativa.
+Herramienta: **GitHub Projects**, vinculado al repositorio: [tablero PixelMarket — Scrum/Kanban](https://github.com/users/andresceronandrade253-stack/projects/1). Cada historia es un *issue* con criterios de aceptación y campos **Sprint** y **Puntos**. **Trello** sirve como alternativa.
 
 | Columna | Regla de entrada | Límite WIP |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ Las estimaciones se dan en puntos de historia (escala Fibonacci: 1, 2, 3, 5, 8).
 | HU-07 | Como visitante quiero ver un carrusel de destacados para descubrir las ofertas de la semana | 3 | S2 | Hecho |
 | HU-08 | Como comprador quiero ver la TRM del día y la referencia en USD para comparar con tiendas internacionales | 3 | S2 | Hecho |
 | HU-09 | Como administrador quiero que el catálogo llegue de un servicio JSON para actualizarlo sin tocar el código | 5 | S2 | Hecho |
-| HU-10 | Como equipo queremos el código en GitHub con ramas y commits para tener respaldo e historial | 2 | S2 | En progreso |
+| HU-10 | Como equipo queremos el código en GitHub con ramas y commits para tener respaldo e historial | 2 | S2 | Hecho |
 | HU-11 | Como comprador quiero un formulario de checkout validado para finalizar mi pedido | 8 | S3 | Backlog |
 | HU-12 | Como administrador quiero una base de datos de productos, clientes y pedidos para gestionar ventas | 8 | S3 | Backlog |
 | HU-13 | Como dueño del negocio quiero buenas prácticas SEO para aparecer en Google | 5 | S3 | Backlog |
