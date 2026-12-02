@@ -8,7 +8,7 @@ PixelMarket se gestiona con **Scrum** para planear el trabajo en *sprints* de 2 
 
 | Rol Scrum | Quién | Responsabilidad en PixelMarket |
 | --- | --- | --- |
-| Product Owner | Instructora Eliana Ospina Pérez (cliente académico) | Define qué se evalúa en cada evidencia y acepta o rechaza los incrementos. |
+| Product Owner | Instructor(a) del programa (cliente académico) | Define qué se evalúa en cada evidencia y acepta o rechaza los incrementos. |
 | Scrum Master | Raúl Andrés Cerón Andrade | Quita bloqueos, cuida el tablero y que se cumplan los eventos. |
 | Equipo de desarrollo | Raúl Andrés Cerón Andrade (y compañeros si el trabajo es colaborativo) | Diseña, programa, prueba y documenta. |
 

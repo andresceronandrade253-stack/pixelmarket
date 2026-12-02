@@ -3,7 +3,6 @@
 **Sustentación de las metodologías ágiles y herramientas de programación del proyecto PixelMarket**
 
 - **Aprendiz:** Raúl Andrés Cerón Andrade · Tecnólogo en Desarrollo Multimedia y Web · Ficha 3336506
-- **Instructora:** Eliana Ospina Pérez
 - **Periodo de trabajo:** 24 al 30 de noviembre de 2026 (Sprint 2)
 - **Versión del producto:** PixelMarket v1.1.1
 
