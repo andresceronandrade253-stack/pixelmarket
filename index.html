@@ -3,10 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PixelMarket: tienda en línea de periféricos, audio, almacenamiento y componentes de cómputo en Colombia. Precios finales en COP, ficha técnica clara y garantía.">
+  <!-- SEO básico: título (≤ 60) y descripción (≤ 160) con palabras clave -->
+  <title>PixelMarket | Tienda de tecnología en Colombia</title>
+  <meta name="description" content="Periféricos, audio, almacenamiento y componentes de cómputo en Colombia. Precio final en COP, ficha técnica clara, garantía y envío nacional.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://andresceronandrade253-stack.github.io/pixelmarket/">
   <meta name="theme-color" content="#0F4C81">
-  <title>PixelMarket | Tecnología clara, precios en COP</title>
   <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- SEO social: Open Graph (Facebook, WhatsApp, LinkedIn) y Twitter/X -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PixelMarket">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="PixelMarket | Tienda de tecnología en Colombia">
+  <meta property="og:description" content="Periféricos, audio, almacenamiento y componentes con precio final en COP, ficha técnica clara y garantía.">
+  <meta property="og:url" content="https://andresceronandrade253-stack.github.io/pixelmarket/">
+  <meta property="og:image" content="https://andresceronandrade253-stack.github.io/pixelmarket/assets/og/pixelmarket-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PixelMarket: tecnología clara, sin letra pequeña">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- SEO técnico: datos estructurados de la tienda (schema.org en JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "OnlineStore",
+        "@id": "https://andresceronandrade253-stack.github.io/pixelmarket/#tienda",
+        "name": "PixelMarket",
+        "url": "https://andresceronandrade253-stack.github.io/pixelmarket/",
+        "logo": "https://andresceronandrade253-stack.github.io/pixelmarket/assets/icons/logo.svg",
+        "description": "Tienda en línea de periféricos, audio, almacenamiento y componentes de cómputo con precio final en COP.",
+        "areaServed": { "@type": "Country", "name": "Colombia" },
+        "currenciesAccepted": "COP",
+        "email": "soporte@pixelmarket.example"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://andresceronandrade253-stack.github.io/pixelmarket/#sitio",
+        "name": "PixelMarket",
+        "url": "https://andresceronandrade253-stack.github.io/pixelmarket/",
+        "inLanguage": "es-CO",
+        "publisher": { "@id": "https://andresceronandrade253-stack.github.io/pixelmarket/#tienda" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Rendimiento (Core Web Vitals): pedir antes el catálogo y los dominios externos -->
+  <link rel="preload" href="api/productos.json" as="fetch" crossorigin>
 
   <!-- Frameworks solicitados al entorno web (CDN jsDelivr, versión fija + SRI) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>

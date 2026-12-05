@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PixelMarket · mapa del sitio para buscadores. Cuando existan páginas por producto,
+     se generan desde la vista v_sitemap de la base de datos (ruta + fecha_actualizacion). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://andresceronandrade253-stack.github.io/pixelmarket/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://andresceronandrade253-stack.github.io/pixelmarket/assets/og/pixelmarket-og.png</image:loc>
+    </image:image>
+  </url>
+</urlset>
