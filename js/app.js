@@ -9,6 +9,7 @@ import { filtrarCatalogo, renderizarCatalogo, actualizarDisponibilidad } from '.
 import { renderizarCarrusel } from './components/carouselView.js';
 import { abrirModal } from './components/modalView.js';
 import { renderizarCarrito, abrirCarrito, cerrarCarrito } from './components/cartDrawerView.js';
+import { publicarDatosEstructurados } from './services/seoService.js';
 import { crear } from './utils/dom.js';
 
 // ---------------------------------------------------------------------------
@@ -316,6 +317,7 @@ async function iniciar() {
     carrito = restaurarCarrito();
     filtrarYRenderizarCatalogo();
     renderizarCarrusel(dom.carrusel, productos);
+    publicarDatosEstructurados(productos); // SEO: schema.org Product
     renderizarCarrito(carrito, indiceProductos);
   } catch (error) {
     console.error('[PixelMarket] No se pudo cargar el catálogo:', error);

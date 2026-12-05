@@ -3,7 +3,9 @@
 Tienda en línea (B2C) de periféricos, audio, almacenamiento y componentes de cómputo para Colombia, con precios finales en COP.
 
 Proyecto formativo SENA: Tecnólogo en Desarrollo Multimedia y Web, ficha 3336506.
-Evidencias: **GA7-220501102-AA1-EV01** (componentes gráficos e interactivos) y **GA7-220501102-AA1-EV02** (frameworks, servicios web, control de versiones y metodología ágil).
+Evidencias: **GA7-220501102-AA1-EV01** (componentes gráficos e interactivos), **GA7-220501102-AA1-EV02** (frameworks, servicios web, control de versiones y metodología ágil) y **GA7-220501102-AA1-EV03** (base de datos relacional y SEO: ver [database/README.md](database/README.md) y [docs/seo.md](docs/seo.md)).
+
+**Sitio publicado:** https://andresceronandrade253-stack.github.io/pixelmarket/
 
 ## Herramientas y frameworks (EV02)
 

@@ -1,0 +1,10 @@
+# PixelMarket · instrucciones para los rastreadores de buscadores
+# Nota: los buscadores leen robots.txt solo en la raíz del dominio. En GitHub Pages
+# (subcarpeta /pixelmarket/) entra en efecto al usar un dominio propio; mientras tanto
+# el sitemap se envía directamente en Google Search Console.
+User-agent: *
+Allow: /
+Disallow: /database/
+Disallow: /docs/
+
+Sitemap: https://andresceronandrade253-stack.github.io/pixelmarket/sitemap.xml

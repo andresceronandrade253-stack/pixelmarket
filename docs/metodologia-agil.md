@@ -52,8 +52,8 @@ Las estimaciones se dan en puntos de historia (escala Fibonacci: 1, 2, 3, 5, 8).
 | HU-09 | Como administrador quiero que el catálogo llegue de un servicio JSON para actualizarlo sin tocar el código | 5 | S2 | Hecho |
 | HU-10 | Como equipo queremos el código en GitHub con ramas y commits para tener respaldo e historial | 2 | S2 | Hecho |
 | HU-11 | Como comprador quiero un formulario de checkout validado para finalizar mi pedido | 8 | S3 | Backlog |
-| HU-12 | Como administrador quiero una base de datos de productos, clientes y pedidos para gestionar ventas | 8 | S3 | Backlog |
-| HU-13 | Como dueño del negocio quiero buenas prácticas SEO para aparecer en Google | 5 | S3 | Backlog |
+| HU-12 | Como administrador quiero una base de datos de productos, clientes y pedidos para gestionar ventas | 8 | S3 | Hecho |
+| HU-13 | Como dueño del negocio quiero buenas prácticas SEO para aparecer en Google | 5 | S3 | Hecho |
 | HU-14 | Como equipo queremos auditar con Lighthouse y publicar en GitHub Pages para tener la tienda en línea | 5 | S4 | Backlog |
 
 ### Criterios de aceptación de ejemplo (HU-08)
